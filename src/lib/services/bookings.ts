@@ -1,6 +1,7 @@
 import { getAll, getOne, queryByField, remove, upsert } from "@/lib/services/store";
 import { getEazyToolsBookingStatus } from "@/lib/services/eazytools-verification";
 import { generateVerificationToken } from "@/lib/utils";
+import { publicBookingStatus } from "@/lib/demo-tracking";
 import type { Booking, BookingStatusSummary } from "@/types";
 
 const COLLECTION = "bookings";
@@ -16,14 +17,7 @@ function verificationId(booking: Booking) {
 }
 
 function statusSummary(booking: Booking): BookingStatusSummary {
-  return {
-    bookingReference: lookupId(booking),
-    status: booking.status,
-    flights: booking.flights,
-    gate: booking.gate,
-    terminal: booking.terminal,
-    boardingTime: booking.boardingTime,
-  };
+  return publicBookingStatus(booking);
 }
 
 /**
@@ -126,13 +120,17 @@ export async function findBookingByReferenceAndName(
 export async function findBookingStatusByReference(reference: string): Promise<BookingStatusSummary | null> {
   const ref = reference.trim().toUpperCase();
   if (!/^[A-Z0-9-]{4,32}$/.test(ref)) return null;
+  // Check the authoritative EazyTool record before any old local mirror.
+  // Only an explicit not-found permits lookup of a native SkyBook itinerary.
+  const shared = await getEazyToolsBookingStatus(ref);
+  if (shared) return shared;
   try {
     const booking = await getOne<Booking>(LOOKUP_COLLECTION, ref);
     if (booking) return statusSummary(booking);
   } catch {
     // A standalone deployment may not share FlightBook's Firebase project.
   }
-  return getEazyToolsBookingStatus(ref);
+  return null;
 }
 
 /**

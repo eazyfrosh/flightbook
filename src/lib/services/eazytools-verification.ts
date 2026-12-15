@@ -1,6 +1,6 @@
 import type { Booking, BookingStatusSummary } from "@/types";
 
-const DEFAULT_EAZYTOOLS_ORIGIN = "https://makeketplace.vercel.app";
+const DEFAULT_EAZYTOOLS_ORIGIN = "https://www.eazytool.app";
 
 function getEazyToolsOrigin() {
   const configured = process.env.NEXT_PUBLIC_EAZYTOOLS_ORIGIN?.trim();
@@ -36,14 +36,9 @@ export async function getEazyToolsBookingStatus(
 ): Promise<BookingStatusSummary | null> {
   const ref = reference.trim().toUpperCase();
   if (!/^[A-Z0-9-]{4,32}$/.test(ref)) return null;
-  const url = new URL("/api/airline/bookings/status", getEazyToolsOrigin());
-  url.searchParams.set("reference", ref);
-  try {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) return null;
-    const data = (await response.json()) as { booking?: BookingStatusSummary };
-    return data.booking ?? null;
-  } catch {
-    return null;
-  }
+  const response = await fetch(`/api/itinerary-status?reference=${encodeURIComponent(ref)}`, { cache: "no-store", signal: AbortSignal.timeout(12000) });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Tracking is temporarily unavailable.");
+  const data = await response.json() as { booking?: BookingStatusSummary };
+  return data.booking ?? null;
 }
