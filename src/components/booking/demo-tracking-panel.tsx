@@ -5,6 +5,7 @@ import { ArrowUpRight, Clock3, Compass, MapPin, MessageSquareText, Plane } from 
 import { demoTrackingFor, TRACKING_STATUSES } from "@/lib/demo-tracking";
 import { findAirport } from "@/lib/data/airports";
 import { cabinLabel, formatDateLong, formatTime } from "@/lib/utils";
+import { AirlineLogo } from "@/components/ui/airline-logo";
 import type { BookingStatusSummary } from "@/types";
 
 export function DemoTrackingPanel({ booking }: { booking: BookingStatusSummary }) {
@@ -32,7 +33,10 @@ export function DemoTrackingPanel({ booking }: { booking: BookingStatusSummary }
       </div>
       <p className="mt-4 text-xs leading-relaxed text-sky-100/80">An editable sample itinerary. No airline reservation has been made, and no live aircraft feed is connected.</p>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <div className="min-w-0"><p className="font-semibold">{segment.airline.name} · {segment.flightNumber}</p><p className="mt-1 text-xs text-sky-100/65">{cabinLabel(flight.cabin)}</p></div>
+        <div className="flex min-w-0 items-center gap-3">
+          <AirlineLogo airline={segment.airline} size={48} />
+          <div className="min-w-0"><p className="break-words font-semibold">{segment.airline.name} · {segment.flightNumber}</p><p className="mt-1 text-xs text-sky-100/65">{cabinLabel(flight.cabin)}</p></div>
+        </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold"><span className={`size-1.5 rounded-full ${tracking?.status === 'cancelled' ? 'bg-rose-300' : tracking?.status === 'delayed' ? 'bg-amber-300' : 'bg-sky-300'}`} />{status}</span>
       </div>
       <div className="relative mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-4 pt-5 sm:px-6">

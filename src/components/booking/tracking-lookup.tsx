@@ -7,6 +7,7 @@ import { cabinLabel, formatDateLong, formatTime } from "@/lib/utils";
 import { findAirport } from "@/lib/data/airports";
 import { bookingStatusLabel } from "@/lib/data/booking-status";
 import { DemoTrackingPanel } from "./demo-tracking-panel";
+import { AirlineLogo } from "@/components/ui/airline-logo";
 
 export function TrackingLookup({ lookup }: { lookup: (reference: string) => Promise<BookingStatusSummary | null> }) {
   const [reference, setReference] = useState(''), [active, setActive] = useState('');
@@ -56,7 +57,10 @@ export function TrackingLookup({ lookup }: { lookup: (reference: string) => Prom
       {result.flights.map((flight, fi) => <section key={flight.id} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-slate-900/60 sm:p-6">
         <div className="mb-4 flex flex-wrap justify-between gap-2"><h2 className="font-semibold">Flight {fi + 1}: {flight.segments[0].originCode} → {flight.segments.at(-1)?.destinationCode}</h2><span className="rounded-full bg-brand-500/10 px-3 py-1 text-sm font-medium">{cabinLabel(flight.cabin)}</span></div>
         {flight.segments.map(segment => <div key={segment.id} className="mb-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-4 dark:border-white/5 dark:bg-white/[0.02]">
-          <p className="text-sm font-semibold">{segment.airline.name} · {segment.flightNumber}</p><p className="mt-1 text-xs text-foreground/65">{segment.aircraft}</p>
+          <div className="flex min-w-0 items-center gap-3">
+            <AirlineLogo airline={segment.airline} />
+            <div className="min-w-0"><p className="break-words text-sm font-semibold">{segment.airline.name} · {segment.flightNumber}</p><p className="mt-1 text-xs text-foreground/65">{segment.aircraft}</p></div>
+          </div>
           <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2"><div><p className="text-lg font-bold">{formatTime(segment.departureTime)}</p><p className="font-semibold">{segment.originCode}</p><p className="text-xs text-foreground/65">{findAirport(segment.originCode)?.city}</p><p className="mt-1 text-xs">{formatDateLong(segment.departureTime)}</p></div><Plane size={18} className="text-brand-500" /><div className="text-right"><p className="text-lg font-bold">{formatTime(segment.arrivalTime)}</p><p className="font-semibold">{segment.destinationCode}</p><p className="text-xs text-foreground/65">{findAirport(segment.destinationCode)?.city}</p><p className="mt-1 text-xs">{formatDateLong(segment.arrivalTime)}</p></div></div>
         </div>)}
         <p className="mt-3 text-sm text-foreground/65">{flight.itineraryRouteLabel || (flight.stops === 0 ? 'Non-stop' : `${flight.stops} stop${flight.stops === 1 ? '' : 's'}`)} · {Math.floor(flight.totalDurationMinutes / 60)}h {flight.totalDurationMinutes % 60}m</p>
