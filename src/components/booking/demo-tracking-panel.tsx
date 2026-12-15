@@ -29,7 +29,6 @@ export function DemoTrackingPanel({ booking }: { booking: BookingStatusSummary }
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: 'radial-gradient(ellipse at 90% 10%, #187dc377, transparent 60%), radial-gradient(ellipse at 10% 100%, #123f8877, transparent 60%)' }} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10"><Plane size={22} /></span><div><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-200">Journey overview</p><h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Flight tracking</h2></div></div>
-        <span className="rounded-full border border-amber-200/35 bg-amber-200/15 px-3 py-1.5 text-xs font-semibold text-amber-100">Sample tracking</span>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-sky-100/80">An editable sample itinerary. No airline reservation has been made, and no live aircraft feed is connected.</p>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
