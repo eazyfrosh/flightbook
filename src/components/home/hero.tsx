@@ -62,13 +62,13 @@ export function Hero() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Your next escape</p>
-                  <p className="mt-1 text-lg font-semibold">Lagos to London</p>
+                  <p className="mt-1 text-lg font-semibold">Chicago to London</p>
                 </div>
                 <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">Direct</span>
               </div>
 
               <div className="mt-8 grid grid-cols-[auto_1fr_auto] items-center gap-4">
-                <div><p className="text-4xl font-bold tracking-tight">LOS</p><p className="mt-1 text-xs text-white/50">Lagos</p></div>
+                <div><p className="text-4xl font-bold tracking-tight">ORD</p><p className="mt-1 text-xs text-white/50">Chicago</p></div>
                 <div className="relative">
                   <div className="border-t border-dashed border-white/30" />
                   <motion.span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-700 shadow-lg" animate={{ y: [0, -4, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
